@@ -68,8 +68,8 @@ export default function Hero() {
                 <p>Celebrate success</p>
             </div>
         </div>
-
-       <footer className="footer-container">
+    </div>
+     <footer className="footer-container">
 
     <div className="footer-links">
         <a href="#">Learn More</a>
@@ -85,8 +85,7 @@ export default function Hero() {
         Made for educational purposes
     </div>
 
-</footer> 
-    </div>
+    </footer> 
     </>
     );
 }
