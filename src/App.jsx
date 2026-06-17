@@ -4,8 +4,9 @@ import Navbar from "./components/navbar";
 export default function App() {
   return(
     <>
-    <Navbar />
-    <Hero />
+    <div className="container">
+      <Hero />
+    </div>
     </>
   );
 }
