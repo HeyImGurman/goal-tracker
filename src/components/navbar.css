@@ -1,0 +1,19 @@
+.navbar {
+    display: flex;
+    background-color: yellow;
+    border: solid 2px black;
+    box-shadow: 4px 4px 0px 0px black;
+
+    padding-right: 6vw;
+    align-items: center;
+}
+
+.navbar-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.navbar-button {
+    margin-left: auto;
+}
