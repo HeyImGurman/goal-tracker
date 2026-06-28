@@ -24,7 +24,6 @@
     border-bottom: solid 2px black;
 }
 
-
 .desc-card {
     margin-left: 4vw;
     height: fit-content;
@@ -38,7 +37,6 @@
     font-weight: 200;
 }
 
-
 .features-card {
     margin-left: 5vw;
     margin-top: 5vh;
@@ -51,11 +49,11 @@
 }
 
 .card-div {
-    
     height: 7vh;
     background-color: yellow;
     display: flex;
-    align-self: center;
+    align-items: center;
+    justify-content: left;
 
     border: solid 2px black;
     box-shadow: 4px 4px 0 0 black;
@@ -70,7 +68,7 @@
     font-family: "Pliant", sans-serif;
     font-weight: 200;
 
-    max-width: 50rem    ;
+    max-width: 50rem;
 }
 
 .hero-button {
@@ -88,7 +86,7 @@
 }
 
 .hero-button:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow: 3px 3px 0 0 black;
 }
 
@@ -99,11 +97,13 @@
 
 .button-yellow {
     background-color: rgb(225, 255, 0);
+    cursor: pointer;
 }
 
 .button-blue {
     background-color: rgb(0, 132, 255);
     width: 8rem;
+    cursor: pointer;
 }
 
 .card-blue {
@@ -153,50 +153,148 @@
     text-align: center;
 }
 
+.hero-image {
+    height: 13.5rem;
+    margin-top: 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.video-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Features and Steps side by side */
+.features-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 4vw 0 4vw;
+    align-items: start;
+}
+
+.features-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.steps-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Make cards in grid take full width */
+.features-column .card-div,
+.steps-column .card-div {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+}
+
+.features-column .features-heading,
+.steps-column .features-heading {
+    margin-left: 0;
+}
+
 @media (min-width: 1024px) {
     
     .desc-card {
-    margin-left: 2vw;
-    font-size: 18px;
-    margin-right: 1vw;
-    width: 50vw;
+        margin-left: 4vw;
+        font-size: 18px;
+        margin-right: 1vw;
+        width: 50vw;
+    }
+
+    .video-container {
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        padding-right: 1rem;
+        height: 100%;
+    }
+
+    .section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex-direction: row;
+        width: 100vw;
+    }
+
+    .hero-image {
+        height: 18.5rem;
+        margin-top: 4.5rem;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .top-text {
+        margin-left: 2vw;
+        font-size: 20px;
+    }
+
+    .hero-container {
+        margin-left: 4vw;
+        font-size: 40px;
+    }
+
+    .header a {
+        margin-right: 1vw;
+    }
+
+    .hero-button-container {
+        margin-left: 3vw;
+        padding: 0;
+        margin-bottom: 2rem;
+        font-size: 18px;
+        font-family: "pliant", sans-serif;
+        font-weight: 200;
+    }
+
+    .features-card {
+        margin-left: 1vw;
+        width: fit-content;
+    }
+
+    .features-heading {
+        margin-left: 1vw;
+        border-top: solid 2px black;
+        padding-top: 1rem;
+    }
+
+    /* Features grid on desktop */
+    .features-grid-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin: 2rem 4vw 0 4vw;
+    }
 }
 
-.top-text {
-    margin-left: 2vw;
-    font-size: 20px;
-
+/* Tablet view */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .features-grid-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 2rem 4vw;
+    }
 }
 
-.hero-container{
-    margin-left: 2vw;
-    font-size: 40px;
+/* Mobile view - stack vertically */
+@media (max-width: 768px) {
+    .features-grid-wrapper {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin: 2rem 4vw;
+    }
+
+    .video-container {
+        flex-direction: column;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: auto;
+    }
 }
-
-.header a{
-    margin-right: 1vw;
-}
-
-.hero-button-container {
-    margin-left: 1vw;
-    padding: 0;
-    margin-bottom: 2rem;
-    font-size: 18px;
-    font-family: "pliant", sans-serif;
-    font-weight: 200;
-}
-
-.features-card{
-    margin-left: 1vw;
-}
-
-.features-heading{
-    margin-left: 1vw;
-    border-top: solid 2px black;
-    padding-top: 1rem;
-}
-
-}
-
-
-
