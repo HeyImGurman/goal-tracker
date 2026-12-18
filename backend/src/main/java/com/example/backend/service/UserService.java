@@ -2,55 +2,70 @@ package com.example.backend.service;
 
 import com.example.backend.dto.LoginRequest;
 import com.example.backend.dto.RegisterRequest;
-import com.example.backend.repository.UserRepository;
 import com.example.backend.entity.User;
+import com.example.backend.exception.InvalidCredentialsException;
+import com.example.backend.exception.UserAlreadyExistsException;
+import com.example.backend.repository.UserRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
-
+@Service
 public class UserService {
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+    public UserService(UserRepository userRepository,
+                       PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void RegisterUser(RegisterRequest request){
-        if(userRepository.findByEmail(request.getEmail()).isPresent()){
-            throw new RuntimeException("User Already Exists");
+    public void registerUser(RegisterRequest request) {
+
+        // Check if email already exists
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new UserAlreadyExistsException("Email already exists");
         }
 
-        if(userRepository.findByUsername((request.getUsername())).isPresent()){
-            throw new RuntimeException("Username already exists");
+        // Check if username already exists
+        if (userRepository.findByUsername(request.getUsername()).isPresent()) {
+            throw new UserAlreadyExistsException("Username already exists");
         }
 
+        // Hash the password
         String hashedPassword = passwordEncoder.encode(request.getPassword());
 
+        // Create user
         User user = new User();
 
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
-        user.setPasswordHash(request.getPassword());
+        user.setPasswordHash(hashedPassword);
 
+        // Save user to database
         userRepository.save(user);
     }
 
-    public User LoginUser(LoginRequest request){
-        if(!userRepository.findByEmail(request.getEmail()).isPresent()){
-            throw new RuntimeException("User does not exist");
-        }
+    public User loginUser(LoginRequest request) {
 
+        // Find user by email
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User does not exist"));
+                .orElseThrow(() ->
+                        new InvalidCredentialsException("Invalid credentials"));
 
-        boolean passwordMatch = passwordEncoder.matches(user.getPasswordHash(), request.getPassword());
+        // Verify password
+        boolean passwordMatch = passwordEncoder.matches(
+                request.getPassword(),
+                user.getPasswordHash()
+        );
 
-        if(!passwordMatch){
-            throw new RuntimeException("Password incorrect");
+        if (!passwordMatch) {
+            throw new InvalidCredentialsException("Invalid credentials");
         }
 
         return user;
     }
-
 }
